@@ -1,0 +1,111 @@
+# Release build: runs when a version tag (v + the csproj's version) is pushed and publishes the
+# artifacts to that GitHub Release. Each platform is built on its own runner with build/release.cs,
+# the same packager a consumer runs from a clone. The version comes from the csproj alone, and a
+# pushed tag has to name it, so the tag, the artifact names and the version the app reports are
+# one value. The self-test gates the pack. Release notes = the annotated tag's message.
+# workflow_dispatch is the preflight: the same build jobs, no release. Run it after a change to this
+# file and before the next tag.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]*"] # v + major.minor.build, e.g. v0.1.0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64 }
+          - { os: macos-latest, rid: osx-arm64 } # the Apple Silicon image
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      # A pushed tag must name the csproj's version: the tag, the artifact names and the version
+      # the app reports all read that one value. A preflight has no tag and skips this check.
+      - name: Tag matches version
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(dotnet msbuild src/LauncherBoard -getProperty:VersionPrefix | tr -d '\r' | tail -1)"
+          suffix="$(dotnet msbuild src/LauncherBoard -getProperty:VersionSuffix | tr -d '\r' | tail -1)"
+          version="$version${suffix:+-$suffix}"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match the csproj version $version"
+            exit 1
+          fi
+
+      # The gate: a red tree is never packed. The fixtures ship in the repo, so the run is complete
+      # here. The framework comes from the csproj (its single source): the windows one builds
+      # win-x64, the plain one the macOS bundle.
+      - name: Self-test
+        shell: bash
+        env:
+          RID: ${{ matrix.rid }}
+        run: |
+          tfms=$(dotnet msbuild src/LauncherBoard -getProperty:TargetFrameworks | tr -d '\r' | tail -1 | tr ';' '\n')
+          case "$RID" in win-*) tfm=$(echo "$tfms" | grep windows) ;; *) tfm=$(echo "$tfms" | grep -v windows) ;; esac
+          dotnet run --project src/LauncherBoard -f "$tfm" -- --verify
+
+      # bash on purpose: on a Windows runner the default shell is pwsh.
+      - name: Pack
+        shell: bash
+        run: dotnet run build/release.cs -- --rid ${{ matrix.rid }} --out dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.rid }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the annotated tag's message is the release notes
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      # The notes are the tag's own message, which only an annotated tag has. Under a lightweight
+      # tag the same read returns the commit message instead, and that would go out as the notes.
+      - name: Release notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$(git cat-file -t "refs/tags/$TAG")" != tag ]; then
+            echo "::error::$TAG is not an annotated tag: the release notes are the tag's message"
+            exit 1
+          fi
+          git tag -l --format='%(contents)' "$TAG" > notes.md
+
+      # A rerun after a partial failure finds the release already there and tops it up.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          elif [ -s notes.md ]; then
+            gh release create "$TAG" dist/* --verify-tag --title "launcher-board ${TAG#v}" --notes-file notes.md
+          else
+            gh release create "$TAG" dist/* --verify-tag --title "launcher-board ${TAG#v}" --generate-notes
+          fi

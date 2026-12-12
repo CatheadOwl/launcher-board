@@ -1,0 +1,78 @@
+# 样例清单 —— 复制到本机 %USERPROFILE%\.launcher-board\launchers.toml 后按本机修改。
+# 每主机配置放自己的 home(不入仓库);查找序:--config → ~/.launcher-board → exe 旁。
+# 旧 launchers.yaml 首次启动自动转成 launchers.toml(原档留 .bak,注释需手工搬回)。
+#
+# 条目两种写法:
+#   file = 'C:/路径/x.bat'        按扩展名自动选启动方式(.bat/.cmd/.lnk/.exe/.py/.ps1/.mjs/.js)
+#   run = "prog" + args = [...]   显式命令行(逃生门)
+# 路径用单引号字面量('C:\x\y' 反斜杠不转义),含引号/转义需求时用双引号。
+# 可选:cwd(缺省=脚本所在目录,与双击一致) / env(增量环境变量) / title(新窗口标题) / mode(仅 console)
+#
+# status 存活检测,三选一(行内表,一行写完):
+#   { port = 8080 }                                本机端口在听
+#   { process = "app.exe" }                        进程存在(要求可执行名唯一)
+#   { name = "node.exe", cmdline = "xxx.mjs" }     命令行匹配(同名解释器多开时用)
+#
+# enabled = false 隐藏条目(保留在文件里)。
+# 空组不写 items 键(TOML 规则:静态空数组后不能再追加 [[groups.items]])。
+[settings]
+python = 'py'   # .py 条目的解释器;要 venv 就填 venv 里的 python.exe
+
+[[groups]]
+name = "example-web"
+
+  [[groups.items]]
+  name = "example dashboard"
+  desc = "Local web dashboard on port 8080; takes 1-3 minutes to come up. If already running, just reuse it — never launch a second one."
+  file = 'C:/Users/<user>/Desktop/launchers/start-dashboard.cmd'
+  status = { port = 8080 }
+
+  [[groups.items]]
+  name = "example tunnel"
+  desc = "Outbound tunnel for local services; refuses to start twice; closes with its window."
+  file = 'C:/Users/<user>/Desktop/launchers/start-tunnel.cmd'
+  status = { process = "tunnel.exe" }
+
+[[groups]]
+name = "remote-access"
+
+  [[groups.items]]
+  name = "gateway tunnel"
+  desc = "Reverse-tunnels a local port to a public gateway; reconnects every 5s on drop; closes with its window."
+  file = 'C:/Users/<user>/Desktop/launchers/gateway-tunnel.lnk'
+  status = { name = "node.exe", cmdline = "gateway-tunnel.mjs" }
+
+  [[groups.items]]
+  name = "reverse tunnel"
+  desc = "Inbound ssh/rdp access from outside; window open = tunnel up, window closed = tunnel down."
+  file = 'C:/Users/<user>/Desktop/launchers/reverse-tunnel.bat'
+  status = { name = "ssh.exe", cmdline = "reverse-tunnel" }
+
+  [[groups.items]]
+  name = "example RDP"
+  desc = "Remote desktop to an example LAN host."
+  file = 'C:/Users/<user>/Desktop/launchers/example.rdp.lnk'
+
+[[groups]]
+name = "misc"
+
+  [[groups.items]]
+  name = "open TODO files"
+  desc = "Opens several project TODO files at once."
+  file = 'C:/Users/<user>/Desktop/launchers/todo.bat'
+
+  [[groups.items]]
+  name = "repo sync"
+  desc = "Full sync of managed repos (node repo-sync)."
+  file = 'C:/Users/<user>/Desktop/launchers/repo-sync.cmd'
+
+  [[groups.items]]
+  name = "NASM"
+  desc = "NASM assembly environment (nasmpath.bat)."
+  file = 'C:/Users/<user>/Desktop/launchers/nasm.lnk'
+
+  [[groups.items]]
+  name = "cli helper"
+  desc = "Interactive CLI helper via npx; first run asks to confirm the download."
+  run = "npx"
+  args = ['example-cli-helper']

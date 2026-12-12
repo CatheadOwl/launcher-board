@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- zh-CN satellite of UI/Strings.resx. Values are verbatim the
+     sentences the panel showed before the ResX route, so the Chinese face does not
+     drift. Placeholders mirror the neutral table (see its header). -->
+<root>
+  <xsd:schema id="1" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- common -->
+  <data name="Common.FollowSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+
+  <!-- main panel -->
+  <data name="Main.GroupTitleAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Main.PinnedHeader" xml:space="preserve">
+    <value>已置顶</value>
+  </data>
+  <data name="Main.PinnedTooltip" xml:space="preserve">
+    <value>已置顶</value>
+  </data>
+  <data name="Main.SearchPlaceholder" xml:space="preserve">
+    <value>搜索条目</value>
+  </data>
+  <data name="Main.SearchTooltip" xml:space="preserve">
+    <value>Enter 启动第一个结果，Esc 清空搜索</value>
+  </data>
+  <data name="Main.Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Main.RefreshTooltip" xml:space="preserve">
+    <value>重新读取清单文件，并立即探测全部条目状态</value>
+  </data>
+  <data name="Main.OpenConfig" xml:space="preserve">
+    <value>打开配置</value>
+  </data>
+  <data name="Main.NewLine" xml:space="preserve">
+    <value>新建命令</value>
+  </data>
+  <data name="Main.Launch" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Main.Stop" xml:space="preserve">
+    <value>✕ 停止</value>
+  </data>
+  <data name="Main.StopTooltip" xml:space="preserve">
+    <value>停止(结束该条目进程)</value>
+  </data>
+  <data name="Main.StopAutomation" xml:space="preserve">
+    <value>停止内嵌条目</value>
+  </data>
+  <data name="Main.Stat" xml:space="preserve">
+    <value>{0} 个条目 · {1} 个在跑</value>
+  </data>
+  <!-- 导航筛选块:运行中视图 + 万能筛选视图(pane 顶搜索) -->
+  <data name="Running.Title" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="Running.Empty" xml:space="preserve">
+    <value>没有运行中的条目</value>
+  </data>
+  <data name="Main.SearchResults" xml:space="preserve">
+    <value>搜索结果</value>
+  </data>
+  <data name="Main.SearchEmpty" xml:space="preserve">
+    <value>没有匹配的条目</value>
+  </data>
+  <data name="Main.EmbedLaunch" xml:space="preserve">
+    <value>内嵌启动</value>
+  </data>
+  <data name="Main.Pin" xml:space="preserve">
+    <value>置顶</value>
+  </data>
+  <data name="Main.CopyCmdline" xml:space="preserve">
+    <value>复制命令行</value>
+  </data>
+  <data name="Main.RevealInFolder" xml:space="preserve">
+    <value>在文件夹中显示</value>
+  </data>
+  <data name="Main.Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Main.Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+
+  <!-- settings page -->
+  <data name="Settings.Title" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Settings.General" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Settings.AutoStart" xml:space="preserve">
+    <value>开机自启</value>
+  </data>
+  <data name="Settings.AutoStartDesc" xml:space="preserve">
+    <value>登录时自动启动(仅托盘,不弹窗)</value>
+  </data>
+  <data name="Settings.ProbeInterval" xml:space="preserve">
+    <value>探测间隔</value>
+  </data>
+  <data name="Settings.ProbeIntervalDesc" xml:space="preserve">
+    <value>列表状态轮询周期,改后下个周期生效</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Settings.ThemeDesc" xml:space="preserve">
+    <value>浅色 / 深色 / 跟随系统</value>
+  </data>
+  <data name="Settings.ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Settings.ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Settings.UiScale" xml:space="preserve">
+    <value>界面缩放</value>
+  </data>
+  <data name="Settings.UiScaleDesc" xml:space="preserve">
+    <value>整窗按比例放大(文字、图标、卡片同步);右键菜单与气泡不跟随</value>
+  </data>
+  <data name="Settings.ConfigPath" xml:space="preserve">
+    <value>配置文件路径</value>
+  </data>
+  <data name="Settings.ConfigPathDesc" xml:space="preserve">
+    <value>清单 launchers.toml 的位置,改后立即重载</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings.LanguageDesc" xml:space="preserve">
+    <value>跟随系统 / 中文 / English,切换即时生效</value>
+  </data>
+  <data name="Language.Zh" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Language.En" xml:space="preserve">
+    <value>English</value>
+  </data>
+
+  <!-- dialogs / notices -->
+  <data name="Dialog.RegisterTitle" xml:space="preserve">
+    <value>登记脚本</value>
+  </data>
+  <data name="Dialog.NewLineTitle" xml:space="preserve">
+    <value>新建命令行条目</value>
+  </data>
+  <data name="Dialog.Register" xml:space="preserve">
+    <value>登记</value>
+  </data>
+  <data name="Dialog.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Dialog.Ok" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="Dialog.RegisterFailed" xml:space="preserve">
+    <value>登记失败</value>
+  </data>
+  <data name="Dialog.UnknownError" xml:space="preserve">
+    <value>未知错误</value>
+  </data>
+  <data name="Dialog.CannotRegister" xml:space="preserve">
+    <value>无法登记</value>
+  </data>
+  <data name="Dialog.MultiFile" xml:space="preserve">
+    <value>一次只登记一个文件(多文件/文件夹暂不支持)</value>
+  </data>
+  <data name="Dialog.NotRegistrable" xml:space="preserve">
+    <value>「{0}」不是可登记的脚本/程序(文档类不支持)</value>
+  </data>
+  <data name="Dialog.EditTitle" xml:space="preserve">
+    <value>编辑条目</value>
+  </data>
+  <data name="Dialog.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Dialog.EditFailed" xml:space="preserve">
+    <value>编辑失败</value>
+  </data>
+  <data name="Dialog.DeleteTitle" xml:space="preserve">
+    <value>删除条目</value>
+  </data>
+  <data name="Dialog.DeleteConfirmManaged" xml:space="preserve">
+    <value>删除「{0}」?托管库中的脚本副本可一并删除。</value>
+  </data>
+  <data name="Dialog.DeleteConfirmPlain" xml:space="preserve">
+    <value>删除「{0}」?仅移除清单行,原文件保留。</value>
+  </data>
+  <data name="Dialog.DeleteScriptToo" xml:space="preserve">
+    <value>一并删除库中的脚本文件</value>
+  </data>
+  <data name="Dialog.DeleteFailed" xml:space="preserve">
+    <value>删除失败</value>
+  </data>
+
+  <!-- file picker -->
+  <data name="Picker.ConfigTitle" xml:space="preserve">
+    <value>选择 launchers.toml</value>
+  </data>
+  <data name="Picker.ConfigType" xml:space="preserve">
+    <value>TOML 清单</value>
+  </data>
+
+  <!-- registration panel -->
+  <data name="Register.Managed" xml:space="preserve">
+    <value>托管到脚本库(复制进 home/scripts,跟档位走)</value>
+  </data>
+  <data name="Register.InPlace" xml:space="preserve">
+    <value>原地引用(file = 原路径,不动文件)</value>
+  </data>
+  <data name="Register.LnkInPlaceOnly" xml:space="preserve">
+    <value>快捷方式第一版仅支持原地引用</value>
+  </data>
+  <data name="Register.Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Register.NamePlaceholder" xml:space="preserve">
+    <value>面板上显示的名字</value>
+  </data>
+  <data name="Register.Desc" xml:space="preserve">
+    <value>说明(可选)</value>
+  </data>
+  <data name="Register.Group" xml:space="preserve">
+    <value>分组</value>
+  </data>
+  <data name="Register.ManagedNote" xml:space="preserve">
+    <value>托管 = 复制到脚本库,原文件不动;清单引用脚本库路径</value>
+  </data>
+  <data name="Register.NewGroup" xml:space="preserve">
+    <value>＋ 新建组…</value>
+  </data>
+  <data name="Register.GroupExistsHint" xml:space="preserve">
+    <value>分组「{0}」已存在,将登记进该组</value>
+  </data>
+  <data name="Register.ErrNameEmpty" xml:space="preserve">
+    <value>名称不能为空</value>
+  </data>
+  <data name="Register.ErrNewGroupEmpty" xml:space="preserve">
+    <value>新组名不能为空</value>
+  </data>
+  <data name="Register.ErrEntryExists" xml:space="preserve">
+    <value>分组「{0}」已有同名条目「{1}」</value>
+  </data>
+  <data name="Register.ErrLibraryFileExists" xml:space="preserve">
+    <value>脚本库已有同名文件「{0}」(换名或改用原地引用)</value>
+  </data>
+  <data name="Register.Port" xml:space="preserve">
+    <value>状态探测(端口)</value>
+  </data>
+  <data name="Register.PortPlaceholder" xml:space="preserve">
+    <value>留空 = 不做状态探测</value>
+  </data>
+  <data name="Register.PortLockedHint" xml:space="preserve">
+    <value>该条目的状态探测不是端口型,无法在此编辑</value>
+  </data>
+  <data name="Register.Run" xml:space="preserve">
+    <value>命令(run)</value>
+  </data>
+  <data name="Register.Args" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="Register.ArgsPlaceholder" xml:space="preserve">
+    <value>每行一个参数;留空 = 移除 args 键</value>
+  </data>
+  <data name="Register.Cwd" xml:space="preserve">
+    <value>工作目录</value>
+  </data>
+  <data name="Register.Env" xml:space="preserve">
+    <value>环境变量</value>
+  </data>
+  <data name="Register.EnvPlaceholder" xml:space="preserve">
+    <value>每行 KEY=value;留空 = 移除 env</value>
+  </data>
+  <data name="Register.EnvHint" xml:space="preserve">
+    <value>合并进启动进程的环境;条目原有写法(行内表/子表)保持不变。</value>
+  </data>
+  <data name="Register.Title" xml:space="preserve">
+    <value>窗口标题</value>
+  </data>
+  <data name="Register.Mode" xml:space="preserve">
+    <value>启动模式</value>
+  </data>
+  <data name="Register.Status" xml:space="preserve">
+    <value>状态探测</value>
+  </data>
+  <data name="Register.StatusNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Register.StatusPort" xml:space="preserve">
+    <value>端口在听</value>
+  </data>
+  <data name="Register.StatusProcess" xml:space="preserve">
+    <value>进程存在</value>
+  </data>
+  <data name="Register.StatusNameCmdline" xml:space="preserve">
+    <value>命令行匹配</value>
+  </data>
+  <data name="Register.StatusNamePlaceholder" xml:space="preserve">
+    <value>进程名,如 node.exe</value>
+  </data>
+  <data name="Register.StatusCmdlinePlaceholder" xml:space="preserve">
+    <value>命令行标记,如 gateway-tunnel.mjs</value>
+  </data>
+  <data name="Register.StatusLockedHint" xml:space="preserve">
+    <value>该条目的状态探测是 status 子表形态,无法在此编辑</value>
+  </data>
+  <data name="Register.ErrRunRequired" xml:space="preserve">
+    <value>run 不能为空</value>
+  </data>
+  <data name="Register.ErrEnvLine" xml:space="preserve">
+    <value>环境变量行须形如 KEY=value</value>
+  </data>
+  <data name="Register.ErrModeValue" xml:space="preserve">
+    <value>启动模式只能是 console(或留空)</value>
+  </data>
+  <data name="Register.ErrProbePair" xml:space="preserve">
+    <value>进程名与命令行标记都必须填写</value>
+  </data>
+  <data name="Register.ErrPortInvalid" xml:space="preserve">
+    <value>端口必须是整数</value>
+  </data>
+  <data name="Register.LineLabel" xml:space="preserve">
+    <value>命令行</value>
+  </data>
+  <data name="Register.LinePlaceholder" xml:space="preserve">
+    <value>ssh -L 8080:localhost:80 user@example.com</value>
+  </data>
+  <data name="Register.LineHint" xml:space="preserve">
+    <value>按 Win32 argv 引用规则拆词;壳元字符(重定向、%VAR% 等)不解释,需要时显式写 cmd /c 或 powershell -NoProfile -Command "..."。落盘为 run + args,不生成脚本文件。</value>
+  </data>
+  <data name="Register.ErrLineEmpty" xml:space="preserve">
+    <value>命令行须含程序名</value>
+  </data>
+  <data name="Register.ErrLineMultiline" xml:space="preserve">
+    <value>命令行须单行(去掉换行)</value>
+  </data>
+
+  <!-- embedded terminal context menu -->
+  <data name="Term.OpenLink" xml:space="preserve">
+    <value>打开链接</value>
+  </data>
+  <data name="Term.CopyLink" xml:space="preserve">
+    <value>复制链接地址</value>
+  </data>
+  <data name="Term.Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Term.Paste" xml:space="preserve">
+    <value>粘贴</value>
+  </data>
+  <data name="Term.SelectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+
+  <!-- tray -->
+  <data name="Tray.Tooltip" xml:space="preserve">
+    <value>launcher-board{0} — {1}/{2} 在跑</value>
+  </data>
+  <data name="Tray.OpenPanel" xml:space="preserve">
+    <value>打开面板</value>
+  </data>
+  <data name="Tray.ReloadConfig" xml:space="preserve">
+    <value>重新加载配置</value>
+  </data>
+  <data name="Tray.Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+
+  <!-- Failure codes (FailureCode names; {0}=Group {1}=Name {2}=Detail) -->
+  <data name="Failure.GroupNameEmpty" xml:space="preserve">
+    <value>分组名不能为空</value>
+  </data>
+  <data name="Failure.EntryNameEmpty" xml:space="preserve">
+    <value>条目名不能为空</value>
+  </data>
+  <data name="Failure.EntryExists" xml:space="preserve">
+    <value>分组「{0}」里已有同名条目「{1}」</value>
+  </data>
+  <data name="Failure.ManifestUnparseable" xml:space="preserve">
+    <value>清单解析失败,拒绝写入(改坏的手笔谁都不背): {2}</value>
+  </data>
+  <data name="Failure.ManifestSelfCheckFailed" xml:space="preserve">
+    <value>内部校验失败:新条目没有绑定到分组「{0}」,已拒写</value>
+  </data>
+  <data name="Failure.CommandLineEmpty" xml:space="preserve">
+    <value>命令行为空,没有可登记的内容</value>
+  </data>
+  <data name="Failure.CommandLineMultiline" xml:space="preserve">
+    <value>命令行须单行(换行不是命令行语法)</value>
+  </data>
+  <data name="Failure.LibraryFileExists" xml:space="preserve">
+    <value>脚本库已有同名文件「{0}」(换名或改用原地引用)</value>
+  </data>
+  <data name="Failure.LibraryCopyFailed" xml:space="preserve">
+    <value>复制进脚本库失败: {2}</value>
+  </data>
+  <data name="Failure.ManifestWriteFailed" xml:space="preserve">
+    <value>写清单失败: {2}</value>
+  </data>
+  <data name="Failure.ManifestNotFound" xml:space="preserve">
+    <value>找不到清单 {2}:用 launcher-board new 添加启动项,或在该路径手动创建文件</value>
+  </data>
+  <data name="Failure.ParseFailed" xml:space="preserve">
+    <value>解析失败,沿用上一次好快照: {2}</value>
+  </data>
+  <data name="Failure.GroupMissingName" xml:space="preserve">
+    <value>有一个组没有 name,整组跳过</value>
+  </data>
+  <data name="Failure.ItemMissingName" xml:space="preserve">
+    <value>{0}: 有条目缺 name,跳过</value>
+  </data>
+  <data name="Failure.DuplicateItem" xml:space="preserve">
+    <value>{0}/{1}: 组内重名,跳过后出现的</value>
+  </data>
+  <data name="Failure.ItemMissingTarget" xml:space="preserve">
+    <value>{0}/{1}: file 与 run 都没填,跳过</value>
+  </data>
+  <data name="Failure.ItemAmbiguousTarget" xml:space="preserve">
+    <value>{0}/{1}: file 与 run 只能二选一,跳过</value>
+  </data>
+  <data name="Failure.ItemStatusInvalid" xml:space="preserve">
+    <value>{0}/{1}: status 非法(要 port / process / name+cmdline 三选一),跳过</value>
+  </data>
+  <data name="Failure.ItemNotFound" xml:space="preserve">
+    <value>条目「{0}/{1}」不存在</value>
+  </data>
+  <data name="Failure.StatusNotEditable" xml:space="preserve">
+    <value>{0}/{1}: 状态探测是 status 子表(或非法行内形),本期不可编辑</value>
+  </data>
+  <data name="Failure.RunNotEditable" xml:space="preserve">
+    <value>{0}/{1}: file 条目的启动方式归扩展名路由,run/args 不可编辑</value>
+  </data>
+  <data name="Failure.ArgsNotEditable" xml:space="preserve">
+    <value>{0}/{1}: file 条目的启动方式归扩展名路由,args 不适用</value>
+  </data>
+  <data name="Failure.ModeValueInvalid" xml:space="preserve">
+    <value>{0}/{1}: mode 只能是 console(或留空清除),得到「{2}」</value>
+  </data>
+  <data name="Failure.PurgeNotManaged" xml:space="preserve">
+    <value>{0}/{1}: 非托管副本,脚本文件不予删除</value>
+  </data>
+  <data name="Failure.ScriptDeleteFailed" xml:space="preserve">
+    <value>{0}/{1}: 清单已更新,但脚本文件删除失败:{2}</value>
+  </data>
+
+  <!-- StatusNote codes (StatusNoteCode names; {0}=Arg {1}=Detail) -->
+  <data name="Status.NotConfigured" xml:space="preserve">
+    <value>未配置检测</value>
+  </data>
+  <data name="Status.PortUp" xml:space="preserve">
+    <value>端口 {0} 在听</value>
+  </data>
+  <data name="Status.PortDown" xml:space="preserve">
+    <value>端口 {0} 无响应</value>
+  </data>
+  <data name="Status.ProcessUp" xml:space="preserve">
+    <value>{0} 在跑</value>
+  </data>
+  <data name="Status.ProcessDown" xml:space="preserve">
+    <value>{0} 未运行</value>
+  </data>
+  <data name="Status.CmdlineUp" xml:space="preserve">
+    <value>{0} 在跑</value>
+  </data>
+  <data name="Status.CmdlineDown" xml:space="preserve">
+    <value>{0} 未运行</value>
+  </data>
+  <data name="Status.TasklistFailed" xml:space="preserve">
+    <value>tasklist 探测失败</value>
+  </data>
+  <data name="Status.CimFailed" xml:space="preserve">
+    <value>CIM 探测失败</value>
+  </data>
+  <data name="Status.ProbeError" xml:space="preserve">
+    <value>探测异常: {1}</value>
+  </data>
+  <data name="Status.Starting" xml:space="preserve">
+    <value>启动中…</value>
+  </data>
+  <data name="Status.EmbedRunning" xml:space="preserve">
+    <value>内嵌运行中</value>
+  </data>
+  <data name="Status.Exited" xml:space="preserve">
+    <value>已退出</value>
+  </data>
+  <data name="Status.ExitedCode" xml:space="preserve">
+    <value>已退出 (code {0})</value>
+  </data>
+  <data name="Status.Stopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="Status.StartFailed" xml:space="preserve">
+    <value>启动失败: {1}</value>
+  </data>
+  <data name="Status.HostRunning" xml:space="preserve">
+    <value>托管运行中</value>
+  </data>
+  <data name="Status.HostRestarting" xml:space="preserve">
+    <value>已崩溃,限流窗口内自动重启</value>
+  </data>
+  <data name="Status.GaveUp" xml:space="preserve">
+    <value>重启超限,已放弃</value>
+  </data>
+  <data name="Status.JobAssignFailed" xml:space="preserve">
+    <value>Job 对象挂接失败,退出兜底已降级</value>
+  </data>
+  <data name="Status.EmbedUnsupported" xml:space="preserve">
+    <value>此平台不支持内嵌终端</value>
+  </data>
+  <data name="Status.HostingUnsupported" xml:space="preserve">
+    <value>此平台不支持启动托管</value>
+  </data>
+
+  <data name="Hosting.Title" xml:space="preserve">
+    <value>托管</value>
+  </data>
+  <data name="Hosting.Stat" xml:space="preserve">
+    <value>{0} 个托管项 · {1} 个运行中</value>
+  </data>
+  <data name="Hosting.BoardAutostart" xml:space="preserve">
+    <value>板面自启</value>
+  </data>
+  <data name="Hosting.BoardAutostartDesc" xml:space="preserve">
+    <value>板面自身是否随系统登录自启(设置页可开关)</value>
+  </data>
+  <data name="Hosting.AutostartOn" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="Hosting.AutostartOff" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="Hosting.BadgeSession" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="Hosting.HostBoard" xml:space="preserve">
+    <value>板面</value>
+  </data>
+  <data name="Hosting.NotStarted" xml:space="preserve">
+    <value>未启动</value>
+  </data>
+  <data name="Hosting.Restarts" xml:space="preserve">
+    <value>已重启 {0} 次</value>
+  </data>
+  <data name="Hosting.Start" xml:space="preserve">
+    <value>启动托管</value>
+  </data>
+  <data name="Hosting.Stop" xml:space="preserve">
+    <value>停止托管</value>
+  </data>
+  <data name="Hosting.Tail" xml:space="preserve">
+    <value>尾窗</value>
+  </data>
+  <data name="Hosting.TailEmpty" xml:space="preserve">
+    <value>暂无输出</value>
+  </data>
+  <data name="Hosting.Empty" xml:space="preserve">
+    <value>还没有托管条目——在条目编辑窗勾选「托管此条目」即可声明。</value>
+  </data>
+
+  <data name="Notify.RestartedTitle" xml:space="preserve">
+    <value>托管条目已自动重启</value>
+  </data>
+  <data name="Notify.RestartedBody" xml:space="preserve">
+    <value>{0} 已崩溃,已自动重启</value>
+  </data>
+  <data name="Notify.GaveUpTitle" xml:space="preserve">
+    <value>托管条目已放弃重启</value>
+  </data>
+  <data name="Notify.GaveUpBody" xml:space="preserve">
+    <value>{0} 重启超限,已停止拉起——手动启动可复位</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>系统通知</value>
+  </data>
+  <data name="Settings.NotificationsDesc" xml:space="preserve">
+    <value>托管条目崩溃自动重启、或重启超限放弃时发系统通知</value>
+  </data>
+  <data name="Settings.NotificationsUnsupported" xml:space="preserve">
+    <value>此平台不支持系统通知</value>
+  </data>
+
+  <data name="Register.Hosting" xml:space="preserve">
+    <value>托管此条目(随板面启动,崩溃自动重启)</value>
+  </data>
+  <data name="Register.HostingAfter" xml:space="preserve">
+    <value>等待条目(一行一个,组名/条目名)</value>
+  </data>
+  <data name="Register.HostingAfterPlaceholder" xml:space="preserve">
+    <value>web/api</value>
+  </data>
+  <data name="Register.HostingDelay" xml:space="preserve">
+    <value>延迟(秒)</value>
+  </data>
+  <data name="Register.HostingRestart" xml:space="preserve">
+    <value>崩溃重启限流</value>
+  </data>
+  <data name="Register.HostingRestartWindow" xml:space="preserve">
+    <value>窗口(秒)</value>
+  </data>
+  <data name="Register.HostingRestartMax" xml:space="preserve">
+    <value>最多重启(0 = 关)</value>
+  </data>
+  <data name="Register.HostingHint" xml:space="preserve">
+    <value>托管条目随板面启动、随板面退出被带走(Job Object 整组);字段留空即用默认值。</value>
+  </data>
+  <data name="Register.ErrHostingAfter" xml:space="preserve">
+    <value>等待条目引用了未知或格式不对的条目:{0}</value>
+  </data>
+  <data name="Register.ErrHostingDelay" xml:space="preserve">
+    <value>延迟须为 ≥0 的秒数</value>
+  </data>
+  <data name="Register.ErrHostingRestart" xml:space="preserve">
+    <value>重启限流:窗口 ≥1 秒,次数 ≥0</value>
+  </data>
+  <data name="Failure.HostingSubTableForm" xml:space="preserve">
+    <value>{0}/{1}: hosting 必须是行内表(子表形态拒收),条目剔除</value>
+  </data>
+  <data name="Failure.HostingUnknownField" xml:space="preserve">
+    <value>{0}/{1}: hosting 含未知键「{2}」,条目剔除</value>
+  </data>
+  <data name="Failure.HostingModeInvalid" xml:space="preserve">
+    <value>{0}/{1}: hosting 模式一期只能是 session,得到「{2}」,条目剔除</value>
+  </data>
+  <data name="Failure.HostingDelayInvalid" xml:space="preserve">
+    <value>{0}/{1}: hosting 延迟须为 ≥0 的秒数,条目剔除</value>
+  </data>
+  <data name="Failure.HostingRestartInvalid" xml:space="preserve">
+    <value>{0}/{1}: hosting 重启限流非法(窗口 ≥1 秒,次数 ≥0),条目剔除</value>
+  </data>
+  <data name="Failure.HostingDanglingAfter" xml:space="preserve">
+    <value>{0}/{1}: hosting 等待引用了未知条目「{2}」,条目剔除</value>
+  </data>
+  <data name="Failure.HostingCycle" xml:space="preserve">
+    <value>{0}/{1}: hosting 等待成环({2}),条目剔除</value>
+  </data>
+</root>

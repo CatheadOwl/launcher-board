@@ -1,0 +1,183 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:ui="using:LauncherBoard.UI"
+             x:Class="LauncherBoard.UI.RegisterPanel">
+
+  <!-- One-step registration dialog content: hosting choice is the
+       FIRST field, no pre-question dialog chain. Field labels
+       use Theme styles + secondary brushes; no hand-tuned sizes. -->
+
+  <StackPanel Spacing="14" MinWidth="460" MaxWidth="560">
+
+    <!-- the dragged file -->
+    <StackPanel Spacing="2" IsVisible="{Binding IsFileMode}">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <fa:FAFontIcon Glyph="&#xE8B7;" FontSize="14" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding SourceFileName}" Theme="{StaticResource BodyStrongTextBlockStyle}"/>
+      </StackPanel>
+      <TextBlock Text="{Binding SourcePath}" Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- hosting: managed copy vs in-place reference (file modes only; edit hides it: the
+         manifest's existing file reference is displayed below and not rewritten in this cut) -->
+    <StackPanel Spacing="6" IsVisible="{Binding IsFileMode}">
+      <RadioButton Content="{DynamicResource Register.Managed}"
+                   IsChecked="{Binding IsManaged, Mode=TwoWay}"
+                   IsEnabled="{Binding ManagedAllowed}"/>
+      <RadioButton Content="{DynamicResource Register.InPlace}"
+                   IsChecked="{Binding IsInPlace, Mode=TwoWay}"/>
+      <TextBlock Text="{DynamicResource Register.LnkInPlaceOnly}"
+                 Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                 IsVisible="{Binding !ManagedAllowed}"/>
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Text="{DynamicResource Register.Name}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+      <TextBox Text="{Binding Name, Mode=TwoWay}" PlaceholderText="{DynamicResource Register.NamePlaceholder}"/>
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Text="{DynamicResource Register.Desc}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+      <TextBox Text="{Binding Desc, Mode=TwoWay}"/>
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Text="{DynamicResource Register.Group}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+      <ComboBox ItemsSource="{Binding GroupChoices}"
+                SelectedItem="{Binding SelectedGroup, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+      <TextBox Text="{Binding NewGroupName, Mode=TwoWay}" IsVisible="{Binding IsNewGroup}"/>
+      <TextBlock Text="{Binding GroupHint}" Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                 IsVisible="{Binding GroupHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+    </StackPanel>
+
+    <!-- the typed command line (new-line mode only):
+         LAST input field per the form convention (name/desc first, body last);
+         wrap on = long lines display fully without implying multi-line semantics -->
+    <StackPanel Spacing="4" IsVisible="{Binding IsNewLineMode}">
+      <TextBlock Text="{DynamicResource Register.LineLabel}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+      <TextBox Text="{Binding LineText, Mode=TwoWay}"
+               PlaceholderText="{DynamicResource Register.LinePlaceholder}"
+               TextWrapping="Wrap"/>
+      <TextBlock Text="{DynamicResource Register.LineHint}"
+                 Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- target preview: exactly the value(s) that will land in the manifest -->
+    <StackPanel Spacing="2">
+      <TextBlock Text="{Binding FilePreview}" Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                 IsVisible="{Binding !IsNewLineMode}"/>
+      <TextBlock Text="{Binding LinePreview}" Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
+                 IsVisible="{Binding IsNewLineMode}"/>
+      <TextBlock Text="{DynamicResource Register.ManagedNote}"
+                 Theme="{StaticResource CaptionTextBlockStyle}"
+                 Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                 IsVisible="{Binding IsManaged}"/>
+    </StackPanel>
+
+    <!-- edit mode only: full-field section. Run/args rows
+         appear on run-shaped entries only (a file entry's launch method belongs to the
+         extension routing); status = kind selector + per-kind fields, locked when the
+         probe rides in a [groups.items.status] sub-table. -->
+    <StackPanel Spacing="14" IsVisible="{Binding IsEditMode}">
+
+      <StackPanel Spacing="4" IsVisible="{Binding !RunBacked}">
+        <TextBlock Text="{DynamicResource Register.Run}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <TextBox Text="{Binding RunText, Mode=TwoWay}"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4" IsVisible="{Binding !RunBacked}">
+        <TextBlock Text="{DynamicResource Register.Args}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <TextBox Text="{Binding ArgsText, Mode=TwoWay}" AcceptsReturn="True" Height="72"
+                 PlaceholderText="{DynamicResource Register.ArgsPlaceholder}" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="{DynamicResource Register.Cwd}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <TextBox Text="{Binding CwdText, Mode=TwoWay}"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="{DynamicResource Register.Env}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <TextBox Text="{Binding EnvText, Mode=TwoWay}" AcceptsReturn="True" Height="72"
+                 PlaceholderText="{DynamicResource Register.EnvPlaceholder}" TextWrapping="Wrap"/>
+        <TextBlock Text="{DynamicResource Register.EnvHint}"
+                   Theme="{StaticResource CaptionTextBlockStyle}"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="{DynamicResource Register.Title}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <TextBox Text="{Binding TitleText, Mode=TwoWay}"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="{DynamicResource Register.Mode}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <TextBox Text="{Binding ModeText, Mode=TwoWay}" PlaceholderText="console"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="{DynamicResource Register.Status}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+        <ComboBox ItemsSource="{Binding StatusKindChoices}"
+                  SelectedIndex="{Binding StatusKindIndex, Mode=TwoWay}"
+                  HorizontalAlignment="Stretch" IsEnabled="{Binding StatusEditable}"/>
+        <TextBox Text="{Binding PortText, Mode=TwoWay}" IsVisible="{Binding IsPortKind}"
+                 IsEnabled="{Binding StatusEditable}"
+                 PlaceholderText="{DynamicResource Register.PortPlaceholder}"/>
+        <TextBox Text="{Binding StatusProcessText, Mode=TwoWay}" IsVisible="{Binding IsProcessKind}"
+                 IsEnabled="{Binding StatusEditable}"/>
+        <StackPanel Spacing="4" IsVisible="{Binding IsNameCmdlineKind}" IsEnabled="{Binding StatusEditable}">
+          <TextBox Text="{Binding StatusProbeNameText, Mode=TwoWay}"
+                   PlaceholderText="{DynamicResource Register.StatusNamePlaceholder}"/>
+          <TextBox Text="{Binding StatusCmdlineText, Mode=TwoWay}"
+                   PlaceholderText="{DynamicResource Register.StatusCmdlinePlaceholder}"/>
+        </StackPanel>
+        <TextBlock Text="{DynamicResource Register.StatusLockedHint}"
+                   Theme="{StaticResource CaptionTextBlockStyle}"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   IsVisible="{Binding StatusSubTable}"/>
+      </StackPanel>
+
+      <!-- edit mode only: hosting declaration. The checkbox is the declaration toggle
+           (checked + empty fields = hosted with all defaults); the section carries the
+           whole final block through the seam - inline form is the only legal shape, so
+           there is no sub-table lock state (the reader drops such entries entirely). -->
+      <StackPanel Spacing="4">
+        <CheckBox Content="{DynamicResource Register.Hosting}" IsChecked="{Binding HostingDeclared, Mode=TwoWay}"/>
+        <StackPanel Spacing="4" IsVisible="{Binding HostingDeclared}">
+          <TextBlock Text="{DynamicResource Register.HostingAfter}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+          <TextBox Text="{Binding HostingAfterText, Mode=TwoWay}" AcceptsReturn="True" Height="60"
+                   PlaceholderText="{DynamicResource Register.HostingAfterPlaceholder}" TextWrapping="Wrap"/>
+          <TextBlock Text="{DynamicResource Register.HostingDelay}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+          <TextBox Text="{Binding HostingDelayText, Mode=TwoWay}" PlaceholderText="0"/>
+          <TextBlock Text="{DynamicResource Register.HostingRestart}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{DynamicResource Register.HostingRestartWindow}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+              <TextBox Text="{Binding HostingWindowText, Mode=TwoWay}" Width="120" PlaceholderText="60"/>
+            </StackPanel>
+            <StackPanel Spacing="2">
+              <TextBlock Text="{DynamicResource Register.HostingRestartMax}" Theme="{StaticResource CaptionTextBlockStyle}"/>
+              <TextBox Text="{Binding HostingMaxText, Mode=TwoWay}" Width="120" PlaceholderText="3"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBlock Text="{DynamicResource Register.HostingHint}"
+                     Theme="{StaticResource CaptionTextBlockStyle}"
+                     Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+
+    </StackPanel>
+
+    <!-- live rejections (窗内即时报): blocks the primary button while open -->
+    <fa:FAInfoBar Severity="Error" IsClosable="False"
+                  IsOpen="{Binding HasErrors}" Message="{Binding ErrorsText}"/>
+
+  </StackPanel>
+</UserControl>
