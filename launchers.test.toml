@@ -1,0 +1,90 @@
+# --verify 自测配置:不实弹启动,文件里的路径都不需要真实存在。
+[settings]
+python = 'py'
+
+[[groups]]
+name = "g1"
+
+  [[groups.items]]
+  name = "pyitem"
+  file = 'C:/x/a.py'
+
+  [[groups.items]]
+  name = "ps1item"
+  file = 'C:/x/a.ps1'
+
+  [[groups.items]]
+  name = "mjsitem"
+  file = 'C:/x/a.mjs'
+
+  [[groups.items]]
+  name = "jsitem"
+  file = 'C:/x/a.js'
+
+  [[groups.items]]
+  name = "batitem"
+  file = 'C:/x/a.bat'
+
+  [[groups.items]]
+  name = "lnkitem"
+  file = 'C:/x/a.lnk'
+
+  [[groups.items]]
+  name = "exeitem"
+  file = 'C:/x/a.exe'
+
+  [[groups.items]]
+  name = "runitem"
+  run = "node"
+  args = ['a b.js']
+
+  [[groups.items]]
+  name = "embeditem"
+  run = "powershell"
+  args = ['-NoProfile', '-Command', 'embed tick']
+  embed = true
+
+  [[groups.items]]
+  name = "titleitem"
+  run = "node"
+  args = ['a b.js']
+  title = "my title"
+
+  [[groups.items]]
+  name = "cwditem"
+  file = 'C:/x/dir/a.cmd'
+  cwd = 'C:/custom'
+
+  [[groups.items]]
+  name = "defaultcwd"
+  file = 'C:/x/dir/b.cmd'
+
+  [[groups.items]]
+  name = "offitem"
+  file = 'C:/x/off.cmd'
+  enabled = false
+
+[[groups]]
+name = "g2"
+
+  [[groups.items]]
+  name = "dup"      # 与下面重名 → 后出现的剔除
+  file = 'C:/x/dup1.cmd'
+
+  [[groups.items]]
+  name = "dup"
+  file = 'C:/x/dup2.cmd'
+
+  [[groups.items]]
+  name = "broken"   # file/run 双缺 → 剔除
+  desc = "坏条目"
+
+  [[groups.items]]
+  name = "both"     # file/run 双有 → 剔除
+  run = "node"
+  file = 'C:/x/both.cmd'
+
+  [[groups.items]]
+  name = "badstatus" # status 非法组合 → 剔除
+  file = 'C:/x/bad.cmd'
+  status = { port = 0 }

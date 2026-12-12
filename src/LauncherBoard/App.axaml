@@ -1,0 +1,15 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LauncherBoard.App"
+             xmlns:fa="using:FluentAvalonia.UI.Controls"
+             xmlns:sty="using:FluentAvalonia.Styling">
+  <!-- FluentAvalonia 取代 Avalonia.Themes.Fluent;浅/深色跟随系统,accent 取系统主题色 -->
+  <Application.Styles>
+    <sty:FluentAvaloniaTheme />
+    <!-- FAFontIcon 缺省字体在 Avalonia 12 下解析不到 Segoe Fluent Icons,字形全成方框;
+         一处定义全局字体(同类结构不重复设值) -->
+    <Style Selector="fa|FAFontIcon">
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+    </Style>
+  </Application.Styles>
+</Application>

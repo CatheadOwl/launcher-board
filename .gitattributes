@@ -1,0 +1,6 @@
+# Line-ending contract: text lands as LF in the repo; checkout EOL follows core.autocrlf / eol attrs
+* text=auto
+
+# Binary assets, never converted
+*.png binary
+*.ico binary

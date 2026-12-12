@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Multi-target (the standard shape: base TFM plus a platform-specific TFM, package
+         refs conditioned per TFM, #if guards on the SDK-provided WINDOWS symbol):
+           net10.0                      plain TFM, carries the non-Windows platform adapters
+           net10.0-windows10.0.18362    Windows; the notify base's unpackaged-desktop floor
+             (CommunityToolkit.WinUI.Notifications 7.1.2 needs a windows TFM asset to show
+             toasts; FA 3.1's plain net10.0 assets are consumed fine from the higher TFM).
+         Every build / publish / run names its target with -f; the Windows artifact comes
+         from the windows TFM exactly as before. -->
+    <TargetFrameworks>net10.0;net10.0-windows10.0.18362</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>LauncherBoard</RootNamespace>
+    <AssemblyName>launcher-board</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Lets a non-Windows machine restore and build the whole multi-target project: the SDK
+         otherwise refuses the windows target there (NETSDK1100). Consulted only off Windows,
+         so the Windows build is unaffected; single-framework commands still name their -f. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- NuGet tool-package face: dotnet pack emits launcher-board.<version>.nupkg,
+       installable as a global .NET tool (dotnet tool install -g launcher-board).
+       ToolCommandName is the PATH shim name. VersionPrefix is the version of a
+       release: the tag, the artifact names and the app bundle read it, and no
+       build step overrides it. -->
+  <PropertyGroup>
+    <PackAsTool>true</PackAsTool>
+    <PackageId>launcher-board</PackageId>
+    <ToolCommandName>launcher-board</ToolCommandName>
+    <VersionPrefix>0.1.1</VersionPrefix>
+    <Authors>CatheadOwl</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>tray;launcher;windows;macos;cli;agent</PackageTags>
+    <Description>Tray panel for helper-script launching on Windows and macOS: grouped one-click launch and live status lights. On Windows also an embedded terminal (ConPTY) and startup hosting with kill-on-close. Ships a headless CLI (register/new/list/edit/delete/hosting) so agents and scripts are first-class clients.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <!-- CLI adapter parsing layer: System.CommandLine 2.0 GA
+         (2025-11, shipped with .NET 10). Pin like Tomlyn - beta-to-GA broke API shape once;
+         upgrades are breaking changes by default. -->
+    <PackageReference Include="System.CommandLine" Version="2.0.14" />
+    <!-- FluentAvalonia 取代 Avalonia.Themes.Fluent,勿再引入 -->
+    <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" />
+    <!-- Manifest is TOML: Tomlyn syntax tree gives lossless round-trip
+         (comments/order/whitespace) - the foundation for the upcoming ManifestWriter seam.
+         Pin the version: v1 and v2 were both breaking redesigns. -->
+    <PackageReference Include="Tomlyn" Version="2.10.1" />
+    <!-- Retained ONLY as the reader for the one-shot launchers.yaml -> launchers.toml
+         migration in ConfigLocator; retire together with the migration layer. -->
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <!-- 内嵌终端:MIT 第三方现成件,连接+传输+渲染一栈;
+         官方 Avalonia/FA 无终端控件,故有此例外 -->
+    <PackageReference Include="Devolutions.Terminal.Control" Version="2026.3.6" />
+  </ItemGroup>
+
+  <!-- Notify base, windows TFM only (see TargetFrameworks): archived package accepted as-is:
+       the official successor (Windows App SDK) drags a runtime too heavy for
+       this tray tool. Swap surface = UI adapter only. Pinned; archived deps never float.
+       System.Drawing.Common is a transitive-security pin: the toolkit's windows asset drags
+       4.7.0 (critical advisory GHSA-rxg9-xrhp-64gj, fixed in 4.7.2). Direct reference
+       overrides the transitive one; we never touch the toolkit's image-geometry APIs,
+       so the patched floor is sufficient. -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'Windows'">
+    <PackageReference Include="CommunityToolkit.WinUI.Notifications" Version="7.1.2" />
+    <PackageReference Include="System.Drawing.Common" Version="4.7.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\icon.png" />
+  </ItemGroup>
+
+  <!-- The terminal control package copies its Windows ConPTY host (OpenConsole.exe) into
+       every publish. Off the windows TFM those are Windows binaries the single-file
+       bundler must leave out, and it reports each as NETSDK1236 "expected but excluded" -
+       drop the items instead of muting the warning. -->
+  <Target Name="DropConPtyHostsOffWindows" AfterTargets="IncludeConPtyHosts"
+          Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'Windows'">
+    <ItemGroup>
+      <None Remove="@(None)" Condition="'%(None.Filename)%(None.Extension)' == 'OpenConsole.exe'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

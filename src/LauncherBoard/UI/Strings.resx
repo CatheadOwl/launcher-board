@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neutral (English) UI string table. Language is an adapter
+     property; lookups run through UI/S with CultureInfo.CurrentUICulture.
+     Format placeholders: Failure.* use {0}=Group {1}=Name {2}=Detail; Status.* use
+     {0}=Arg {1}=Detail. Keys are code names for the Failure./Status. families. -->
+<root>
+  <xsd:schema id="1" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- common -->
+  <data name="Common.FollowSystem" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+
+  <!-- main panel -->
+  <data name="Main.GroupTitleAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Main.PinnedHeader" xml:space="preserve">
+    <value>Pinned</value>
+  </data>
+  <data name="Main.PinnedTooltip" xml:space="preserve">
+    <value>Pinned</value>
+  </data>
+  <data name="Main.SearchPlaceholder" xml:space="preserve">
+    <value>Search entries</value>
+  </data>
+  <data name="Main.SearchTooltip" xml:space="preserve">
+    <value>Enter launches the first result; Esc clears the search</value>
+  </data>
+  <data name="Main.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Main.RefreshTooltip" xml:space="preserve">
+    <value>Reload the manifest from disk and probe every entry now</value>
+  </data>
+  <data name="Main.OpenConfig" xml:space="preserve">
+    <value>Open config</value>
+  </data>
+  <data name="Main.NewLine" xml:space="preserve">
+    <value>New command</value>
+  </data>
+  <data name="Main.Launch" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="Main.Stop" xml:space="preserve">
+    <value>✕ Stop</value>
+  </data>
+  <data name="Main.StopTooltip" xml:space="preserve">
+    <value>Stop (ends this entry's process)</value>
+  </data>
+  <data name="Main.StopAutomation" xml:space="preserve">
+    <value>Stop embedded entry</value>
+  </data>
+  <data name="Main.Stat" xml:space="preserve">
+    <value>{0} entries · {1} running</value>
+  </data>
+  <!-- Nav filter block: Running view + universal filter view (pane-top search) -->
+  <data name="Running.Title" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Running.Empty" xml:space="preserve">
+    <value>Nothing is running</value>
+  </data>
+  <data name="Main.SearchResults" xml:space="preserve">
+    <value>Search results</value>
+  </data>
+  <data name="Main.SearchEmpty" xml:space="preserve">
+    <value>No matching entries</value>
+  </data>
+  <data name="Main.EmbedLaunch" xml:space="preserve">
+    <value>Embedded launch</value>
+  </data>
+  <data name="Main.Pin" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Main.CopyCmdline" xml:space="preserve">
+    <value>Copy command line</value>
+  </data>
+  <data name="Main.RevealInFolder" xml:space="preserve">
+    <value>Show in folder</value>
+  </data>
+  <data name="Main.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Main.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+
+  <!-- settings page -->
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings.General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings.AutoStart" xml:space="preserve">
+    <value>Launch at startup</value>
+  </data>
+  <data name="Settings.AutoStartDesc" xml:space="preserve">
+    <value>Start automatically when you sign in (tray only, no window)</value>
+  </data>
+  <data name="Settings.ProbeInterval" xml:space="preserve">
+    <value>Probe interval</value>
+  </data>
+  <data name="Settings.ProbeIntervalDesc" xml:space="preserve">
+    <value>Status polling period for the list; changes apply from the next cycle</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings.ThemeDesc" xml:space="preserve">
+    <value>Light / dark / follow the system</value>
+  </data>
+  <data name="Settings.ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings.ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings.UiScale" xml:space="preserve">
+    <value>Interface scale</value>
+  </data>
+  <data name="Settings.UiScaleDesc" xml:space="preserve">
+    <value>Scale the whole window proportionally (text, icons, cards together); context menus and tooltips do not follow</value>
+  </data>
+  <data name="Settings.ConfigPath" xml:space="preserve">
+    <value>Config file path</value>
+  </data>
+  <data name="Settings.ConfigPathDesc" xml:space="preserve">
+    <value>Location of the launchers.toml manifest; changes reload immediately</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings.LanguageDesc" xml:space="preserve">
+    <value>Follow the system / 中文 / English; switching applies immediately</value>
+  </data>
+  <data name="Language.Zh" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Language.En" xml:space="preserve">
+    <value>English</value>
+  </data>
+
+  <!-- dialogs / notices -->
+  <data name="Dialog.RegisterTitle" xml:space="preserve">
+    <value>Register script</value>
+  </data>
+  <data name="Dialog.NewLineTitle" xml:space="preserve">
+    <value>New command-line entry</value>
+  </data>
+  <data name="Dialog.Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Dialog.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Dialog.Ok" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="Dialog.RegisterFailed" xml:space="preserve">
+    <value>Registration failed</value>
+  </data>
+  <data name="Dialog.UnknownError" xml:space="preserve">
+    <value>Unknown error</value>
+  </data>
+  <data name="Dialog.CannotRegister" xml:space="preserve">
+    <value>Cannot register</value>
+  </data>
+  <data name="Dialog.MultiFile" xml:space="preserve">
+    <value>Register one file at a time (multiple files / folders are not supported)</value>
+  </data>
+  <data name="Dialog.NotRegistrable" xml:space="preserve">
+    <value>'{0}' is not a registrable script / program (documents are not supported)</value>
+  </data>
+  <data name="Dialog.EditTitle" xml:space="preserve">
+    <value>Edit entry</value>
+  </data>
+  <data name="Dialog.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Dialog.EditFailed" xml:space="preserve">
+    <value>Edit failed</value>
+  </data>
+  <data name="Dialog.DeleteTitle" xml:space="preserve">
+    <value>Delete entry</value>
+  </data>
+  <data name="Dialog.DeleteConfirmManaged" xml:space="preserve">
+    <value>Delete '{0}'? The script copy in the managed library can be deleted along with it.</value>
+  </data>
+  <data name="Dialog.DeleteConfirmPlain" xml:space="preserve">
+    <value>Delete '{0}'? Only the manifest line is removed; the original file stays.</value>
+  </data>
+  <data name="Dialog.DeleteScriptToo" xml:space="preserve">
+    <value>Also delete the script file from the library</value>
+  </data>
+  <data name="Dialog.DeleteFailed" xml:space="preserve">
+    <value>Delete failed</value>
+  </data>
+
+  <!-- file picker -->
+  <data name="Picker.ConfigTitle" xml:space="preserve">
+    <value>Choose launchers.toml</value>
+  </data>
+  <data name="Picker.ConfigType" xml:space="preserve">
+    <value>TOML manifest</value>
+  </data>
+
+  <!-- registration panel -->
+  <data name="Register.Managed" xml:space="preserve">
+    <value>Host in the script library (copied into home/scripts, follows the profile)</value>
+  </data>
+  <data name="Register.InPlace" xml:space="preserve">
+    <value>Reference in place (file = original path, file untouched)</value>
+  </data>
+  <data name="Register.LnkInPlaceOnly" xml:space="preserve">
+    <value>Shortcuts only support in-place reference in this version</value>
+  </data>
+  <data name="Register.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Register.NamePlaceholder" xml:space="preserve">
+    <value>Name shown on the panel</value>
+  </data>
+  <data name="Register.Desc" xml:space="preserve">
+    <value>Description (optional)</value>
+  </data>
+  <data name="Register.Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Register.ManagedNote" xml:space="preserve">
+    <value>Managed = copied into the script library, original untouched; the manifest references the library path</value>
+  </data>
+  <data name="Register.NewGroup" xml:space="preserve">
+    <value>＋ New group…</value>
+  </data>
+  <data name="Register.GroupExistsHint" xml:space="preserve">
+    <value>Group '{0}' already exists; the entry will be registered into it</value>
+  </data>
+  <data name="Register.ErrNameEmpty" xml:space="preserve">
+    <value>Name must not be empty</value>
+  </data>
+  <data name="Register.ErrNewGroupEmpty" xml:space="preserve">
+    <value>New group name must not be empty</value>
+  </data>
+  <data name="Register.ErrEntryExists" xml:space="preserve">
+    <value>Group '{0}' already has an entry named '{1}'</value>
+  </data>
+  <data name="Register.ErrLibraryFileExists" xml:space="preserve">
+    <value>The script library already has a file named '{0}' (rename it or reference in place)</value>
+  </data>
+  <data name="Register.Port" xml:space="preserve">
+    <value>Status probe (port)</value>
+  </data>
+  <data name="Register.PortPlaceholder" xml:space="preserve">
+    <value>empty = no status probe</value>
+  </data>
+  <data name="Register.PortLockedHint" xml:space="preserve">
+    <value>This entry's status probe is not port-based and cannot be edited here.</value>
+  </data>
+  <data name="Register.Run" xml:space="preserve">
+    <value>Command (run)</value>
+  </data>
+  <data name="Register.Args" xml:space="preserve">
+    <value>Arguments</value>
+  </data>
+  <data name="Register.ArgsPlaceholder" xml:space="preserve">
+    <value>one argument per line; empty = remove the args key</value>
+  </data>
+  <data name="Register.Cwd" xml:space="preserve">
+    <value>Working directory</value>
+  </data>
+  <data name="Register.Env" xml:space="preserve">
+    <value>Environment variables</value>
+  </data>
+  <data name="Register.EnvPlaceholder" xml:space="preserve">
+    <value>KEY=value per line; empty = remove env</value>
+  </data>
+  <data name="Register.EnvHint" xml:space="preserve">
+    <value>Merged into the launched process's environment; the entry's handwriting form (inline or sub-table) is preserved.</value>
+  </data>
+  <data name="Register.Title" xml:space="preserve">
+    <value>Window title</value>
+  </data>
+  <data name="Register.Mode" xml:space="preserve">
+    <value>Launch mode</value>
+  </data>
+  <data name="Register.Status" xml:space="preserve">
+    <value>Status probe</value>
+  </data>
+  <data name="Register.StatusNone" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Register.StatusPort" xml:space="preserve">
+    <value>port listening</value>
+  </data>
+  <data name="Register.StatusProcess" xml:space="preserve">
+    <value>process exists</value>
+  </data>
+  <data name="Register.StatusNameCmdline" xml:space="preserve">
+    <value>command line match</value>
+  </data>
+  <data name="Register.StatusNamePlaceholder" xml:space="preserve">
+    <value>process name, e.g. node.exe</value>
+  </data>
+  <data name="Register.StatusCmdlinePlaceholder" xml:space="preserve">
+    <value>command-line marker, e.g. gateway-tunnel.mjs</value>
+  </data>
+  <data name="Register.StatusLockedHint" xml:space="preserve">
+    <value>This entry's status probe lives in a status sub-table and cannot be edited here.</value>
+  </data>
+  <data name="Register.ErrRunRequired" xml:space="preserve">
+    <value>Run must not be empty</value>
+  </data>
+  <data name="Register.ErrEnvLine" xml:space="preserve">
+    <value>Environment lines must look like KEY=value</value>
+  </data>
+  <data name="Register.ErrModeValue" xml:space="preserve">
+    <value>Launch mode must be 'console' (or empty)</value>
+  </data>
+  <data name="Register.ErrProbePair" xml:space="preserve">
+    <value>Both the process name and the command-line marker are required</value>
+  </data>
+  <data name="Register.ErrPortInvalid" xml:space="preserve">
+    <value>Port must be a whole number</value>
+  </data>
+  <data name="Register.LineLabel" xml:space="preserve">
+    <value>Command line</value>
+  </data>
+  <data name="Register.LinePlaceholder" xml:space="preserve">
+    <value>ssh -L 8080:localhost:80 user@example.com</value>
+  </data>
+  <data name="Register.LineHint" xml:space="preserve">
+    <value>Split under the Win32 argv quoting rules; shell metacharacters are not interpreted (prefix cmd /c or powershell -NoProfile -Command "..." explicitly when needed). Lands as run + args, no script file.</value>
+  </data>
+  <data name="Register.ErrLineEmpty" xml:space="preserve">
+    <value>Command line must contain a program</value>
+  </data>
+  <data name="Register.ErrLineMultiline" xml:space="preserve">
+    <value>Command line must be a single line (remove the line breaks)</value>
+  </data>
+
+  <!-- embedded terminal context menu -->
+  <data name="Term.OpenLink" xml:space="preserve">
+    <value>Open link</value>
+  </data>
+  <data name="Term.CopyLink" xml:space="preserve">
+    <value>Copy link address</value>
+  </data>
+  <data name="Term.Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Term.Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="Term.SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+
+  <!-- tray -->
+  <data name="Tray.Tooltip" xml:space="preserve">
+    <value>launcher-board{0} — {1}/{2} running</value>
+  </data>
+  <data name="Tray.OpenPanel" xml:space="preserve">
+    <value>Open panel</value>
+  </data>
+  <data name="Tray.ReloadConfig" xml:space="preserve">
+    <value>Reload config</value>
+  </data>
+  <data name="Tray.Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+
+  <!-- Failure codes (FailureCode names; {0}=Group {1}=Name {2}=Detail) -->
+  <data name="Failure.GroupNameEmpty" xml:space="preserve">
+    <value>Group name must not be empty</value>
+  </data>
+  <data name="Failure.EntryNameEmpty" xml:space="preserve">
+    <value>Entry name must not be empty</value>
+  </data>
+  <data name="Failure.EntryExists" xml:space="preserve">
+    <value>Group '{0}' already has an entry named '{1}'</value>
+  </data>
+  <data name="Failure.ManifestUnparseable" xml:space="preserve">
+    <value>Manifest does not parse, write refused: {2}</value>
+  </data>
+  <data name="Failure.ManifestSelfCheckFailed" xml:space="preserve">
+    <value>Self-check failed: the new entry did not bind to group '{0}', write refused</value>
+  </data>
+  <data name="Failure.LibraryFileExists" xml:space="preserve">
+    <value>The script library already has a file named '{0}' (rename it or reference in place)</value>
+  </data>
+  <data name="Failure.LibraryCopyFailed" xml:space="preserve">
+    <value>Copy into the script library failed: {2}</value>
+  </data>
+  <data name="Failure.ManifestWriteFailed" xml:space="preserve">
+    <value>Manifest write failed: {2}</value>
+  </data>
+  <data name="Failure.CommandLineEmpty" xml:space="preserve">
+    <value>The command line is empty, nothing to register</value>
+  </data>
+  <data name="Failure.CommandLineMultiline" xml:space="preserve">
+    <value>The command line must be a single line (line breaks are not command-line syntax)</value>
+  </data>
+  <data name="Failure.ManifestNotFound" xml:space="preserve">
+    <value>No manifest at {2}. Add a launcher with launcher-board new, or create the file there by hand</value>
+  </data>
+  <data name="Failure.ParseFailed" xml:space="preserve">
+    <value>Parse failed, keeping the last good snapshot: {2}</value>
+  </data>
+  <data name="Failure.GroupMissingName" xml:space="preserve">
+    <value>A group has no name, the whole group is skipped</value>
+  </data>
+  <data name="Failure.ItemMissingName" xml:space="preserve">
+    <value>{0}: an entry has no name, skipped</value>
+  </data>
+  <data name="Failure.DuplicateItem" xml:space="preserve">
+    <value>{0}/{1}: duplicate entry name in the group, the later one is skipped</value>
+  </data>
+  <data name="Failure.ItemMissingTarget" xml:space="preserve">
+    <value>{0}/{1}: neither file nor run is set, skipped</value>
+  </data>
+  <data name="Failure.ItemAmbiguousTarget" xml:space="preserve">
+    <value>{0}/{1}: file and run are mutually exclusive, skipped</value>
+  </data>
+  <data name="Failure.ItemStatusInvalid" xml:space="preserve">
+    <value>{0}/{1}: invalid status (port / process / name+cmdline - pick one), skipped</value>
+  </data>
+  <data name="Failure.ItemNotFound" xml:space="preserve">
+    <value>Entry '{0}/{1}' not found</value>
+  </data>
+  <data name="Failure.StatusNotEditable" xml:space="preserve">
+    <value>{0}/{1}: the status probe is a status sub-table (or an invalid inline form), not editable in this cut</value>
+  </data>
+  <data name="Failure.RunNotEditable" xml:space="preserve">
+    <value>{0}/{1}: entry is file-backed, run/args edits do not apply (extension routing owns the launch method)</value>
+  </data>
+  <data name="Failure.ArgsNotEditable" xml:space="preserve">
+    <value>{0}/{1}: entry is file-backed, args do not apply (extension routing owns the launch method)</value>
+  </data>
+  <data name="Failure.ModeValueInvalid" xml:space="preserve">
+    <value>{0}/{1}: mode must be 'console' (or empty to clear), got "{2}"</value>
+  </data>
+  <data name="Failure.PurgeNotManaged" xml:space="preserve">
+    <value>{0}/{1}: not a managed copy, the script file is not deleted</value>
+  </data>
+  <data name="Failure.ScriptDeleteFailed" xml:space="preserve">
+    <value>{0}/{1}: the manifest was updated, but deleting the script file failed: {2}</value>
+  </data>
+
+  <!-- StatusNote codes (StatusNoteCode names; {0}=Arg {1}=Detail) -->
+  <data name="Status.NotConfigured" xml:space="preserve">
+    <value>No status configured</value>
+  </data>
+  <data name="Status.PortUp" xml:space="preserve">
+    <value>Port {0} is listening</value>
+  </data>
+  <data name="Status.PortDown" xml:space="preserve">
+    <value>Port {0} is not responding</value>
+  </data>
+  <data name="Status.ProcessUp" xml:space="preserve">
+    <value>{0} is running</value>
+  </data>
+  <data name="Status.ProcessDown" xml:space="preserve">
+    <value>{0} is not running</value>
+  </data>
+  <data name="Status.CmdlineUp" xml:space="preserve">
+    <value>{0} is running</value>
+  </data>
+  <data name="Status.CmdlineDown" xml:space="preserve">
+    <value>{0} is not running</value>
+  </data>
+  <data name="Status.TasklistFailed" xml:space="preserve">
+    <value>tasklist probe failed</value>
+  </data>
+  <data name="Status.CimFailed" xml:space="preserve">
+    <value>CIM probe failed</value>
+  </data>
+  <data name="Status.ProbeError" xml:space="preserve">
+    <value>Probe error: {1}</value>
+  </data>
+  <data name="Status.Starting" xml:space="preserve">
+    <value>Starting…</value>
+  </data>
+  <data name="Status.EmbedRunning" xml:space="preserve">
+    <value>Embedded, running</value>
+  </data>
+  <data name="Status.Exited" xml:space="preserve">
+    <value>Exited</value>
+  </data>
+  <data name="Status.ExitedCode" xml:space="preserve">
+    <value>Exited (code {0})</value>
+  </data>
+  <data name="Status.Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="Status.StartFailed" xml:space="preserve">
+    <value>Start failed: {1}</value>
+  </data>
+  <data name="Status.HostRunning" xml:space="preserve">
+    <value>Hosted, running</value>
+  </data>
+  <data name="Status.HostRestarting" xml:space="preserve">
+    <value>Crashed, auto-restarting inside the limit window</value>
+  </data>
+  <data name="Status.GaveUp" xml:space="preserve">
+    <value>Gave up: restart limit exhausted</value>
+  </data>
+  <data name="Status.JobAssignFailed" xml:space="preserve">
+    <value>Job-object assignment failed - kill-on-close backstop disabled</value>
+  </data>
+  <data name="Status.EmbedUnsupported" xml:space="preserve">
+    <value>Embedded terminal is not available on this platform</value>
+  </data>
+  <data name="Status.HostingUnsupported" xml:space="preserve">
+    <value>Startup hosting is not available on this platform</value>
+  </data>
+
+  <!-- Hosting face: overview page + hosted card chips ({0} = count) -->
+  <data name="Hosting.Title" xml:space="preserve">
+    <value>Hosting</value>
+  </data>
+  <data name="Hosting.Stat" xml:space="preserve">
+    <value>{0} hosted · {1} running</value>
+  </data>
+  <data name="Hosting.BoardAutostart" xml:space="preserve">
+    <value>Board autostart</value>
+  </data>
+  <data name="Hosting.BoardAutostartDesc" xml:space="preserve">
+    <value>Whether the board itself starts at sign-in (toggle in Settings)</value>
+  </data>
+  <data name="Hosting.AutostartOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Hosting.AutostartOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Hosting.BadgeSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Hosting.HostBoard" xml:space="preserve">
+    <value>Board</value>
+  </data>
+  <data name="Hosting.NotStarted" xml:space="preserve">
+    <value>Not started</value>
+  </data>
+  <data name="Hosting.Restarts" xml:space="preserve">
+    <value>{0} restarts</value>
+  </data>
+  <data name="Hosting.Start" xml:space="preserve">
+    <value>Start hosting</value>
+  </data>
+  <data name="Hosting.Stop" xml:space="preserve">
+    <value>Stop hosting</value>
+  </data>
+  <data name="Hosting.Tail" xml:space="preserve">
+    <value>Tail</value>
+  </data>
+  <data name="Hosting.TailEmpty" xml:space="preserve">
+    <value>No captured output yet</value>
+  </data>
+  <data name="Hosting.Empty" xml:space="preserve">
+    <value>No hosted entries yet - check "Host this entry" in an entry's edit dialog to declare one.</value>
+  </data>
+
+  <!-- System notifications: {0} = entry id (group/name) -->
+  <data name="Notify.RestartedTitle" xml:space="preserve">
+    <value>Hosted entry auto-restarted</value>
+  </data>
+  <data name="Notify.RestartedBody" xml:space="preserve">
+    <value>{0} crashed and has been restarted automatically</value>
+  </data>
+  <data name="Notify.GaveUpTitle" xml:space="preserve">
+    <value>Hosted entry gave up restarting</value>
+  </data>
+  <data name="Notify.GaveUpBody" xml:space="preserve">
+    <value>{0} exceeded the restart limit and stays down - start it manually to reset</value>
+  </data>
+  <data name="Settings.Notifications" xml:space="preserve">
+    <value>System notifications</value>
+  </data>
+  <data name="Settings.NotificationsDesc" xml:space="preserve">
+    <value>Show a system notification when a hosted entry crashes and auto-restarts, or when it exceeds the restart limit</value>
+  </data>
+  <data name="Settings.NotificationsUnsupported" xml:space="preserve">
+    <value>System notifications are not available on this platform</value>
+  </data>
+
+  <data name="Register.Hosting" xml:space="preserve">
+    <value>Host this entry (starts with the board, crash-restart)</value>
+  </data>
+  <data name="Register.HostingAfter" xml:space="preserve">
+    <value>Start after (one id per line, group/name)</value>
+  </data>
+  <data name="Register.HostingAfterPlaceholder" xml:space="preserve">
+    <value>web/api</value>
+  </data>
+  <data name="Register.HostingDelay" xml:space="preserve">
+    <value>Delay (seconds)</value>
+  </data>
+  <data name="Register.HostingRestart" xml:space="preserve">
+    <value>Crash-restart limiter</value>
+  </data>
+  <data name="Register.HostingRestartWindow" xml:space="preserve">
+    <value>Window (seconds)</value>
+  </data>
+  <data name="Register.HostingRestartMax" xml:space="preserve">
+    <value>Max restarts (0 = off)</value>
+  </data>
+  <data name="Register.HostingHint" xml:space="preserve">
+    <value>Hosted entries start with the board and die with it (job object, whole tree); empty fields keep the defaults.</value>
+  </data>
+  <data name="Register.ErrHostingAfter" xml:space="preserve">
+    <value>After references an unknown or malformed entry: {0}</value>
+  </data>
+  <data name="Register.ErrHostingDelay" xml:space="preserve">
+    <value>Delay must be a number of seconds &gt;= 0</value>
+  </data>
+  <data name="Register.ErrHostingRestart" xml:space="preserve">
+    <value>Restart limiter: window &gt;= 1s, max &gt;= 0</value>
+  </data>
+  <data name="Failure.HostingSubTableForm" xml:space="preserve">
+    <value>{0}/{1}: hosting must be an inline table (the sub-table form is refused), entry skipped</value>
+  </data>
+  <data name="Failure.HostingUnknownField" xml:space="preserve">
+    <value>{0}/{1}: unknown hosting key(s) "{2}", entry skipped</value>
+  </data>
+  <data name="Failure.HostingModeInvalid" xml:space="preserve">
+    <value>{0}/{1}: hosting mode must be 'session' in this phase, got "{2}", entry skipped</value>
+  </data>
+  <data name="Failure.HostingDelayInvalid" xml:space="preserve">
+    <value>{0}/{1}: hosting delay must be &gt;= 0 seconds, entry skipped</value>
+  </data>
+  <data name="Failure.HostingRestartInvalid" xml:space="preserve">
+    <value>{0}/{1}: hosting restart policy invalid (window &gt;= 1s, max &gt;= 0), entry skipped</value>
+  </data>
+  <data name="Failure.HostingDanglingAfter" xml:space="preserve">
+    <value>{0}/{1}: hosting after references unknown entry '{2}', entry skipped</value>
+  </data>
+  <data name="Failure.HostingCycle" xml:space="preserve">
+    <value>{0}/{1}: hosting after-cycle detected ({2}), entry skipped</value>
+  </data>
+</root>

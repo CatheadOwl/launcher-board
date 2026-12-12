@@ -1,0 +1,417 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="using:FluentAvalonia.UI.Controls"
+        xmlns:ui="using:LauncherBoard.UI"
+        x:Class="LauncherBoard.UI.MainWindow"
+        Title="launcher-board"
+        Icon="avares://launcher-board/Assets/icon.png"
+        Width="980" Height="720" MinWidth="720" MinHeight="500">
+
+  <!-- rowCard:hover = 卡片自身变暗一档(Settings 的 hover 表达,无容器/无选中底) -->
+  <Window.Styles>
+    <Style Selector="Border.rowCard">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+    </Style>
+    <Style Selector="Border.rowCard:pointerover">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}"/>
+    </Style>
+    <!-- chip = the hosting badge-trio container (session/host): FA3 has no text-badge
+         control (InfoBadge is dot/value/icon only) and WinUI has no chip control, so a
+         Border+Caption composition on official resource keys (no hand-tuned colors) -->
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}"/>
+      <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}"/>
+      <Setter Property="Padding" Value="8,2"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <!-- GAVE UP red (hosting overview anomaly marking): the default foreground rides the theme
+         style's own level color; SystemFillColorCriticalBrush overrides via the
+         class binding driven by the VM's IsGaveUp -->
+    <Style Selector="TextBlock.rowNote">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.rowNote.gaveUp, TextBlock.hostState.gaveUp">
+      <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+    </Style>
+  </Window.Styles>
+  <!-- DefaultTitleBar 的 TitleBar 角色在 OnApplyTemplate 里以 LocalValue 剥除(Style 压不过
+       模板的 Template 优先级)——见 MainWindow.OnApplyTemplate 与 OnPointerPressed 注释。 -->
+
+
+  <!-- 排版习语对照 FAControlsGallery(官方示例):卡片 = CardBackground/Stroke 资源键 +
+       ControlCornerRadius;字体 = BodyStrong/Caption Theme 样式,不手调 FontSize/Opacity。 -->
+  <!-- 界面缩放:整窗 zoom 的缝——Avalonia 没有 WPF 式 Control.LayoutTransform,
+       LayoutTransformControl 包住 Nav 根,ScaleTransform 触发整树重排;弹层(独立可视根)不跟随为已知边界 -->
+  <LayoutTransformControl x:Name="ZoomRoot">
+  <fa:FANavigationView x:Name="Nav" PaneDisplayMode="Left"
+                       IsBackButtonVisible="False" IsSettingsVisible="True"
+                       OpenPaneLength="232" SelectionChanged="NavSelectionChanged">
+    <!-- 万能筛选(pane 顶官方槽 PaneCustomContent,menu items 之上):FA3 没有
+         WinUI NavigationView.AutoSuggestBox 槽(FAAutoSuggestBox 缺失判例同源),
+         退 Avalonia TextBox + FA 主题样式;不在 MenuItems 里,导航重建碰不到 -->
+    <fa:FANavigationView.PaneCustomContent>
+      <TextBox x:Name="Search" MinWidth="0" Margin="12,4,12,8"
+               PlaceholderText="{DynamicResource Main.SearchPlaceholder}"
+               ToolTip.Tip="{DynamicResource Main.SearchTooltip}"
+               KeyDown="SearchKeyDown">
+        <TextBox.InnerLeftContent>
+          <fa:FAFontIcon Glyph="&#xE721;" FontSize="14" Margin="6,0,0,0" VerticalAlignment="Center"
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </TextBox.InnerLeftContent>
+      </TextBox>
+    </fa:FANavigationView.PaneCustomContent>
+    <!-- 底部动词区(Todo 侧栏 IA:动作住左下角):新建/刷新/打开配置三枚全局动词 + 内建
+         settings 目的地,同一张 FooterMenuItems 列表、同款导航项外壳,零新 UI。全局动词
+         要全页常驻,导航栏是唯一跨页常驻面——内容头只剩标题与统计,列表是唯一主角。
+         SelectsOnInvoked=False 是 WinUI 导航动词项的正解机制:点了执行动作、不落选中——
+         动词没有目的地语义,选中态无处安放;分隔线把动词簇与设置目的地分开。
+         不进 MenuItems,导航重建(Nav.Tag = null 语言切换)碰不到——搜索 PaneCustomContent
+         同法。ItemInvoked 里对三动词早退:纯动词不清查询、不路由。 -->
+    <fa:FANavigationView.FooterMenuItems>
+      <fa:FANavigationViewItem x:Name="NewLineNavItem" SelectsOnInvoked="False"
+                               Content="{DynamicResource Main.NewLine}">
+        <fa:FANavigationViewItem.IconSource>
+          <fa:FAFontIconSource Glyph="&#xE710;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+        </fa:FANavigationViewItem.IconSource>
+      </fa:FANavigationViewItem>
+      <!-- 分隔线① = 写读分界:新建是写用例动词(落清单),刷新/打开配置是纯读侧维护动词 -->
+      <fa:FANavigationViewItemSeparator/>
+      <fa:FANavigationViewItem x:Name="RefreshNavItem" SelectsOnInvoked="False"
+                               Content="{DynamicResource Main.Refresh}"
+                               ToolTip.Tip="{DynamicResource Main.RefreshTooltip}">
+        <fa:FANavigationViewItem.IconSource>
+          <fa:FAFontIconSource Glyph="&#xE72C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+        </fa:FANavigationViewItem.IconSource>
+      </fa:FANavigationViewItem>
+      <fa:FANavigationViewItem x:Name="OpenConfigNavItem" SelectsOnInvoked="False"
+                               Content="{DynamicResource Main.OpenConfig}">
+        <fa:FANavigationViewItem.IconSource>
+          <fa:FAFontIconSource Glyph="&#xE70F;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+        </fa:FANavigationViewItem.IconSource>
+      </fa:FANavigationViewItem>
+      <fa:FANavigationViewItemSeparator/>
+    </fa:FANavigationView.FooterMenuItems>
+    <!-- PowerToys Settings 的导航壳:让内容直接坐在窗口基底,不绘制额外内容层及边框。 -->
+    <fa:FANavigationView.Resources>
+      <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent"/>
+      <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent"/>
+    </fa:FANavigationView.Resources>
+    <fa:FANavigationView.Content>
+      <!-- 双内容面板互斥切换(设置页):不用 FAFrame 页面导航——单页应用,Rebuild() 驱动 -->
+      <Panel>
+
+        <!-- 主面板:卡片直坐 Mica(内容 Layer 撤除);标题 28 Regular(Fluent Display 坡道) -->
+        <Grid x:Name="MainContent" RowDefinitions="Auto,Auto,*" Margin="36,24,36,16" MaxWidth="1064">
+
+        <fa:FAInfoBar x:Name="CfgWarn" Grid.Row="0" Severity="Warning"
+                      IsClosable="False" IsOpen="False" Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="1" Spacing="4" Margin="0,0,0,24">
+          <TextBlock x:Name="GroupTitle" Text="{DynamicResource Main.GroupTitleAll}" FontSize="28"/>
+          <TextBlock x:Name="GroupSub" Theme="{StaticResource CaptionTextBlockStyle}"
+                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <ItemsControl x:Name="Rows" DoubleTapped="RowDoubleTapped">
+            <ItemsControl.DataTemplates>
+            <DataTemplate x:DataType="ui:GroupHeaderRow">
+              <TextBlock Text="{Binding Header}" Theme="{StaticResource BodyStrongTextBlockStyle}"
+                         FontSize="16" Margin="2,16,0,8"/>
+            </DataTemplate>
+            <DataTemplate x:DataType="ui:ItemRow">
+              <StackPanel>
+                <!-- 行菜单挂点①:卡面右键(②在下方槽头 StackPanel)——终端内容区不在挂点下,右键归终端 -->
+                <Border Classes="rowCard"
+                        ContextRequested="CardContextRequested"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource ControlCornerRadius}"
+                        BackgroundSizing="OuterBorderEdge"
+                        Padding="16,12" MinHeight="68" Margin="0,2">
+                  <Grid ColumnDefinitions="Auto,*,Auto">
+                    <fa:FAFontIcon Grid.Column="0" Glyph="&#xE756;" FontSize="20"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding Name}"/>
+                        <fa:FAFontIcon Glyph="{Binding Glyph}" Foreground="{Binding DotBrush}"
+                                       FontSize="12" VerticalAlignment="Center" ToolTip.Tip="{Binding Note}"/>
+                        <!-- 已置顶字形:E77A Pinned 实心,未 pin 不占位 -->
+                        <fa:FAFontIcon Glyph="&#xE77A;" FontSize="12" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                       IsVisible="{Binding IsPinned}" ToolTip.Tip="{DynamicResource Main.PinnedTooltip}"/>
+                        <!-- Badge trio, first two: mode badge (phase 1 = always session) +
+                             host name (phase 1 = always the board), always visible;
+                             the third element (state) is the existing dot + Note line -->
+                        <Border Classes="chip" IsVisible="{Binding IsHosted}">
+                          <TextBlock Text="{Binding ModeBadge}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                        <Border Classes="chip" IsVisible="{Binding IsHosted}">
+                          <TextBlock Text="{Binding HostName}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                      </StackPanel>
+                      <TextBlock Text="{Binding Desc}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                 TextWrapping="Wrap" IsVisible="{Binding HasDesc}"/>
+                      <!-- GAVE UP red: the foreground rides the rowNote class style
+                           (a local value would out-prioritize the style, so no inline brush) -->
+                      <TextBlock Text="{Binding Note}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                 Classes="rowNote" Classes.gaveUp="{Binding IsGaveUp}"
+                                 IsVisible="{Binding HasNote}"/>
+                    </StackPanel>
+                    <!-- Action slot: plain entries = launch (E768 Play, constant glyph,
+                         taskbar precedent); hosted entries = direct hosting start/stop
+                         (external window forbidden), glyph flips with the run state.
+                         IsEnabled follows the platform capability fact (HostingSupported):
+                         where startup hosting has no implementation the button is disabled
+                         and its label carries the reason. Icon buttons get ToolTip +
+                         AutomationProperties.Name for accessibility -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                      <Button Click="CardLaunchClick" IsVisible="{Binding !IsHosted}"
+                              ToolTip.Tip="{DynamicResource Main.Launch}" AutomationProperties.Name="{DynamicResource Main.Launch}">
+                        <fa:FAFontIcon Glyph="&#xE768;" FontSize="16"/>
+                      </Button>
+                      <Button Click="CardHostActionClick" IsVisible="{Binding IsHosted}" IsEnabled="{Binding HostingSupported}"
+                              ToolTip.Tip="{Binding HostActionLabel}" AutomationProperties.Name="{Binding HostActionLabel}">
+                        <fa:FAFontIcon Glyph="{Binding HostActionGlyph}" FontSize="16"/>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <!-- 内嵌终端槽:每张卡自己的槽位,点卡片 toggle;
+                     槽头 = 标题 + 停止钮(关槽停进程 = 「关窗即停」内嵌同款) -->
+                <Border IsVisible="{Binding TermOpen}" Margin="0,4,0,10"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                        CornerRadius="{StaticResource ControlCornerRadius}" BackgroundSizing="OuterBorderEdge"
+                        ClipToBounds="True">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="12,6"
+                                ContextRequested="CardContextRequested"><!-- 行菜单挂点②:槽头 -->
+                      <TextBlock Text="{Binding Name}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                 VerticalAlignment="Center"
+                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                      <Button Click="EmbedStopClick" Padding="8,2" Background="Transparent"
+                              BorderThickness="0" ToolTip.Tip="{DynamicResource Main.StopTooltip}"
+                              AutomationProperties.Name="{DynamicResource Main.StopAutomation}">
+                        <TextBlock Text="{DynamicResource Main.Stop}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                      </Button>
+                    </StackPanel>
+                    <ContentControl Content="{Binding TermHost}" Height="240" HorizontalAlignment="Stretch"/>
+                  </DockPanel>
+                </Border>
+              </StackPanel>
+            </DataTemplate>
+            </ItemsControl.DataTemplates>
+          </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 运行中筛选视图空态:成员全灭 = 一句说明(HostingEmpty 习语同款) -->
+        <TextBlock x:Name="RunningEmpty" Grid.Row="2" IsVisible="False"
+                   Text="{DynamicResource Running.Empty}" TextWrapping="Wrap"
+                   TextAlignment="Center" VerticalAlignment="Center"
+                   Theme="{StaticResource BodyTextBlockStyle}"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+        <!-- 搜索结果视图空态:无匹配 = 一句说明(同款习语) -->
+        <TextBlock x:Name="SearchEmpty" Grid.Row="2" IsVisible="False"
+                   Text="{DynamicResource Main.SearchEmpty}" TextWrapping="Wrap"
+                   TextAlignment="Center" VerticalAlignment="Center"
+                   Theme="{StaticResource BodyTextBlockStyle}"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+        </Grid>
+
+        <!-- 设置页:行卡 = FASettingsExpander(官方 SettingsExpanderPage 习语:Header/Description + Content 右侧控件) -->
+        <ScrollViewer x:Name="SettingsPage" IsVisible="False" Padding="36,24,36,16"
+                      HorizontalScrollBarVisibility="Disabled">
+          <StackPanel MaxWidth="1064" Spacing="4">
+            <TextBlock Text="{DynamicResource Settings.Title}" FontSize="28" Margin="0,0,0,16"/>
+            <TextBlock Text="{DynamicResource Settings.General}" Theme="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,8"/>
+            <fa:FASettingsExpander Header="{DynamicResource Settings.AutoStart}" Description="{DynamicResource Settings.AutoStartDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE768;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer><ToggleSwitch x:Name="AutoStartToggle"/></fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+            <!-- Global mute for the notify base: gates hosting notices
+                 and, when it wires in, the status-flip toast -->
+            <fa:FASettingsExpander Header="{DynamicResource Settings.Notifications}" Description="{DynamicResource Settings.NotificationsDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE7E7;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer><ToggleSwitch x:Name="NotifyToggle"/></fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+            <fa:FASettingsExpander Header="{DynamicResource Settings.ProbeInterval}" Description="{DynamicResource Settings.ProbeIntervalDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE823;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer><fa:FANumberBox x:Name="ProbeInterval" MinWidth="140" Minimum="1" Maximum="60"
+                              SpinButtonPlacementMode="Compact"/></fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+            <fa:FASettingsExpander Header="{DynamicResource Settings.Theme}" Description="{DynamicResource Settings.ThemeDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE790;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer>
+              <ComboBox x:Name="ThemeChoice" MinWidth="140">
+                <ComboBoxItem Content="{DynamicResource Common.FollowSystem}" Tag="system"/>
+                <ComboBoxItem Content="{DynamicResource Settings.ThemeLight}" Tag="light"/>
+                <ComboBoxItem Content="{DynamicResource Settings.ThemeDark}" Tag="dark"/>
+              </ComboBox>
+              </fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+            <fa:FASettingsExpander Header="{DynamicResource Settings.UiScale}" Description="{DynamicResource Settings.UiScaleDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE8A3;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer>
+              <ComboBox x:Name="ScaleChoice" MinWidth="140">
+                <ComboBoxItem Content="100%" Tag="1"/>
+                <ComboBoxItem Content="125%" Tag="1.25"/>
+                <ComboBoxItem Content="150%" Tag="1.5"/>
+              </ComboBox>
+              </fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+            <fa:FASettingsExpander Header="{DynamicResource Settings.Language}" Description="{DynamicResource Settings.LanguageDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE774;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer>
+              <ComboBox x:Name="LanguageChoice" MinWidth="140">
+                <ComboBoxItem Content="{DynamicResource Common.FollowSystem}" Tag="system"/>
+                <ComboBoxItem Content="{DynamicResource Language.Zh}" Tag="zh-CN"/>
+                <ComboBoxItem Content="{DynamicResource Language.En}" Tag="en-US"/>
+              </ComboBox>
+              </fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+            <fa:FASettingsExpander Header="{DynamicResource Settings.ConfigPath}" Description="{DynamicResource Settings.ConfigPathDesc}">
+              <fa:FASettingsExpander.IconSource><fa:FAFontIconSource Glyph="&#xE8B7;" FontFamily="Segoe Fluent Icons"/></fa:FASettingsExpander.IconSource>
+              <fa:FASettingsExpander.Footer>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock x:Name="ConfigPathText" TextWrapping="Wrap"
+                           MaxWidth="240" VerticalAlignment="Center"
+                           Theme="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <Button Content="{DynamicResource Settings.Browse}" Click="BrowseConfigClick"/>
+                </StackPanel>
+              </fa:FASettingsExpander.Footer>
+            </fa:FASettingsExpander>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- Hosting overview page (a standalone nav page):
+             one screen lists the board autostart status + every hosted entry
+             (badge/host/state + GAVE UP red/restart count); start/stop and the tail
+             window land here. Rendering = full rebuild on enter/structure/language,
+             in-place updates on tick. The banner states it when the platform carries
+             no hosting implementation, and the row buttons are disabled meanwhile -->
+        <Grid x:Name="HostingPage" IsVisible="False" RowDefinitions="Auto,Auto,*"
+              Margin="36,24,36,16" MaxWidth="1064">
+
+          <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,24">
+            <TextBlock Text="{DynamicResource Hosting.Title}" FontSize="28"/>
+            <TextBlock x:Name="HostingSub" Theme="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <fa:FAInfoBar x:Name="HostingUnsupportedBar" IsClosable="False" IsOpen="False"/>
+          </StackPanel>
+
+          <!-- Hosting overview first item: the board's own autostart status (read-only display;
+               the toggle lives in Settings) -->
+          <Border Grid.Row="1" Classes="rowCard"
+                  BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                  CornerRadius="{StaticResource ControlCornerRadius}" BackgroundSizing="OuterBorderEdge"
+                  Padding="16,12" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <fa:FAFontIcon Grid.Column="0" Glyph="&#xE768;" FontSize="20"
+                             Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                             VerticalAlignment="Center" Margin="0,0,20,0"/>
+              <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                <TextBlock Text="{DynamicResource Hosting.BoardAutostart}"/>
+                <TextBlock Text="{DynamicResource Hosting.BoardAutostartDesc}"
+                           Theme="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+              </StackPanel>
+              <TextBlock x:Name="BoardAutostartState" Grid.Column="2"
+                         Theme="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+
+          <TextBlock x:Name="HostingEmpty" Grid.Row="2" IsVisible="False"
+                     Text="{DynamicResource Hosting.Empty}" TextWrapping="Wrap"
+                     Theme="{StaticResource BodyTextBlockStyle}"
+                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+          <ScrollViewer x:Name="HostRowsScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="HostRows">
+              <ItemsControl.DataTemplates>
+                <DataTemplate x:DataType="ui:HostingRow">
+                  <StackPanel>
+                    <Border Classes="rowCard"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource ControlCornerRadius}"
+                            BackgroundSizing="OuterBorderEdge"
+                            Padding="16,12" MinHeight="68" Margin="0,2">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <fa:FAFontIcon Grid.Column="0" Glyph="&#xE756;" FontSize="20"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,20,0"/>
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                          <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{Binding Name}"/>
+                            <Border Classes="chip">
+                              <TextBlock Text="{Binding ModeBadge}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                            </Border>
+                            <Border Classes="chip">
+                              <TextBlock Text="{Binding HostName}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                            </Border>
+                          </StackPanel>
+                          <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="{Binding StateText}" Classes="hostState"
+                                       Classes.gaveUp="{Binding IsGaveUp}"/>
+                            <TextBlock Text="{Binding RestartText}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                       IsVisible="{Binding HasRestarts}"/>
+                          </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                          <Button Click="HostTailClick" Padding="8,2" IsEnabled="{Binding HostingSupported}"
+                                  ToolTip.Tip="{DynamicResource Hosting.Tail}"
+                                  AutomationProperties.Name="{DynamicResource Hosting.Tail}">
+                            <TextBlock Text="{DynamicResource Hosting.Tail}" Theme="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                          </Button>
+                          <Button Click="HostActionClick" IsEnabled="{Binding HostingSupported}"
+                                  ToolTip.Tip="{Binding ActionLabel}" AutomationProperties.Name="{Binding ActionLabel}">
+                            <fa:FAFontIcon Glyph="{Binding ActionGlyph}" FontSize="16"/>
+                          </Button>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                    <!-- Tail window = a read-only view of the ring buffer (light text,
+                         no VT, not the embed terminal control): shows only the last N
+                         lines (the engine buffer dies with the child; the VM keeps the
+                         last capture) -->
+                    <Border IsVisible="{Binding TailOpen}" Margin="0,4,0,10"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                            CornerRadius="{StaticResource ControlCornerRadius}" ClipToBounds="True"
+                            Padding="12,8">
+                      <Panel>
+                        <TextBlock Text="{Binding TailText}" TextWrapping="Wrap"
+                                   IsVisible="{Binding HasTail}"
+                                   FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
+                                   Theme="{StaticResource CaptionTextBlockStyle}"/>
+                        <TextBlock Text="{DynamicResource Hosting.TailEmpty}"
+                                   IsVisible="{Binding !HasTail}"
+                                   Theme="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                      </Panel>
+                    </Border>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.DataTemplates>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+
+      </Panel>
+    </fa:FANavigationView.Content>
+
+  </fa:FANavigationView>
+  </LayoutTransformControl>
+</Window>
